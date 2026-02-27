@@ -27,5 +27,5 @@ RUN npm install pm2 -g
 # Expose the port your app listens on
 EXPOSE 3000
 
-# Run the app with PM2 in cluster mode, 4 workers (adjust as needed)
-CMD ["pm2-runtime", "index.js", "-i", "8", "--name", "app"]
+# Run the app with PM2 in cluster mode, 3 workers (adjust as needed)
+CMD ["pm2-runtime", "index.js", "-i", "3", "--name", "app"]
