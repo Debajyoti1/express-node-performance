@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies (production only)
-RUN npm install --production
+RUN npm ci --omit=dev
 
 # Copy the rest of the app
 COPY . .
@@ -16,6 +16,8 @@ COPY . .
 FROM node:24-slim
 
 WORKDIR /app
+
+ENV NODE_ENV=production
 
 # Copy node_modules and app from builder
 COPY --from=builder /app/node_modules ./node_modules
@@ -28,4 +30,4 @@ RUN npm install pm2 -g
 EXPOSE 3000
 
 # Run the app with PM2 in cluster mode, 3 workers (adjust as needed)
-CMD ["pm2-runtime", "index.js", "-i", "3", "--name", "app"]
+CMD ["pm2-runtime", "index.js", "-i", "1", "--name", "app"]
