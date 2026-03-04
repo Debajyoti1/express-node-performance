@@ -30,4 +30,4 @@ RUN npm install pm2 -g
 EXPOSE 3000
 
 # Run the app with PM2 in cluster mode, 3 workers (adjust as needed)
-CMD ["pm2-runtime", "index.js", "-i", "1", "--name", "app"]
+CMD ["pm2-runtime", "index.js", "-i", "2", "--name", "app"]
